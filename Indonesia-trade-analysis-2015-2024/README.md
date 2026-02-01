@@ -20,3 +20,21 @@ Analyze Indonesia’s export and import patterns between 2015–2024 using SQL.
 - Who are Indonesia’s top trading partners?
 - How has the trade balance evolved over time?
 - Which commodities dominate exports and imports?
+
+### Raw Data Handling
+As the raw data from Trademap is not exactly in a cleaned/ready-to-use format, I need to create a raw data table so I could clean it later on for analysis
+
+CREATE TABLE indonesia_trade_2015_2024.trade_raw (
+	kolom_kode TEXT,
+	nama_produk TEXT,
+	tahun_2015 TEXT,
+	tahun_2016 TEXT,
+	tahun_2017 TEXT,
+	tahun_2018 TEXT,
+	tahun_2019 TEXT,
+	tahun_2020 TEXT,
+	tahun_2021 TEXT,
+	tahun_2022 TEXT,
+	tahun_2023 TEXT,
+	tahun_2024 TEXT
+);
