@@ -24,6 +24,7 @@ Analyze Indonesia’s export and import patterns between 2015–2024 using SQL.
 ### Raw Data Handling
 As the raw data from Trademap is not exactly in a cleaned/ready-to-use format, I need to create a raw data table so I could clean it later on for analysis
 
+[Trade_raw.sql](https://github.com/user-attachments/files/24993420/Trade_raw.sql)
 CREATE TABLE indonesia_trade_2015_2024.trade_raw (
 	kolom_kode TEXT,
 	nama_produk TEXT,
