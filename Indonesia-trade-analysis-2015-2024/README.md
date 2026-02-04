@@ -1,12 +1,14 @@
-# Indonesia Trade Analysis 2015-2024
+# Indonesia Trade Analysis 2003-2024
 
 SQL analysis related to Indonesia's trade data.
 
 ## Objective
-Analyze Indonesia’s export and import patterns between 2015–2024 using SQL.
+Analyze Indonesia’s export and import patterns between 2003–2024 using SQL.
 
 ## Data Source
-- Public trade statistics (BPS / UN Comtrade)
+- Trade statistics from https://data.aseanstats.org/trade-annually
+- World Customs Organization (WCO)'s Harmonized System 2022 from https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition/hs-nomenclature-2022-edition.aspx
+- Country name, region, and sub-region from https://unstats.un.org/unsd/methodology/m49/overview/ 
 
 ## Database
 - PostgreSQL
