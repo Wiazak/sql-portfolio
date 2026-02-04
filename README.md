@@ -5,12 +5,12 @@ Each project focuses on real-world analytical questions and reproducible SQL wor
 
 ## Projects
 
-### Indonesia Trade Analysis (2015–2024)
+### Indonesia Trade Analysis (2003–2024)
 - Analysis of Indonesia's export and import trends
 - Focus on trade partners, commodities, and balance of trade
 - SQL concepts: joins, aggregations, window functions
 
-📁 Folder: `Indonesia-trade-analysis-2015-2024`
+📁 Folder: `Indonesia-trade-analysis-2003-2024`
 
 ## Tech Stack
 - PostgreSQL
