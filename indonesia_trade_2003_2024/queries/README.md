@@ -866,7 +866,8 @@ ORDER BY hs2_trade_balance DESC
 |2	|Vegetable Products	|10	|Cereals.	|69503169724	|40022151088	|-29481018636|
 
 ### Insight
-Across the 2003–2024 period, Indonesia’s trade concentration is consistently higher at the HS Section level than at the HS2 product level. This indicates that while trade may rely relatively more on certain broad sectors, diversification occurs within those sectors across multiple detailed product categories.
+Indonesia’s trade structure over 2003–2024 shows strong cumulative surpluses in textiles, chemicals, processed foods, and selected manufacturing sectors.
+However, product-level analysis reveals structural import dependence in cereals and certain energy-related commodities, highlighting sectoral asymmetries within broader trade categories.
 
 ## 7. Which product sectors (HS Sections) generate persistent trade surpluses or deficits?
 ### Query
