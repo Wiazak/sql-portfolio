@@ -872,14 +872,79 @@ However, product-level analysis reveals structural import dependence in cereals 
 ## 7. Which product sectors (HS Sections) generate persistent trade surpluses or deficits?
 ### Query
 ``` SQL
-a
+WITH section_value_yearly AS (
+	SELECT
+		indonesia_trade_2003_2024.trade.year,
+		indonesia_trade_2003_2024.hs2022.hs_section_code,
+		indonesia_trade_2003_2024.hs2022.hs_section_name,
+		SUM(CASE WHEN indonesia_trade_2003_2024.trade.flow = 'Import' THEN indonesia_trade_2003_2024.trade.trade_value_usd ELSE 0 END) AS import_value,
+		SUM(CASE WHEN indonesia_trade_2003_2024.trade.flow = 'Export' THEN indonesia_trade_2003_2024.trade.trade_value_usd ELSE 0 END) AS export_value
+	FROM indonesia_trade_2003_2024.trade
+	LEFT JOIN indonesia_trade_2003_2024.hs2022 ON indonesia_trade_2003_2024.trade.commodity_code = indonesia_trade_2003_2024.hs2022.hs2_code
+	GROUP BY 
+		indonesia_trade_2003_2024.trade.year,
+		indonesia_trade_2003_2024.hs2022.hs_section_code,
+		indonesia_trade_2003_2024.hs2022.hs_section_name
+),
+	section_trade_balance AS (
+	SELECT
+		*,
+		(section_value_yearly.export_value-section_value_yearly.import_value) AS section_trade_balance
+	FROM section_value_yearly
+),
+	section_surplus_deficit AS (
+	SELECT
+		section_trade_balance.hs_section_code,
+		section_trade_balance.hs_section_name,
+		COUNT(CASE WHEN section_trade_balance < 0 THEN 1 END) AS deficit_years,
+		COUNT(CASE WHEN section_trade_balance > 0 THEN 1 END) AS surplus_years
+	FROM section_trade_balance
+	GROUP BY 
+		section_trade_balance.hs_section_code,
+		section_trade_balance.hs_section_name
+		
+)
+SELECT 
+	section_surplus_deficit.hs_section_code,
+	section_surplus_deficit.hs_section_name,
+	CASE 
+		WHEN section_surplus_deficit.deficit_years >= 15 THEN 'Persistent Deficit' 
+		WHEN section_surplus_deficit.surplus_years >= 15 THEN 'Persistent Surplus'
+		ELSE 'Mixed'
+	END AS year_category
+FROM section_surplus_deficit
+;
 ```
 ### Result
-a
-| ---------- | ---------- | ---------- | ---------- | ---------- |
-a
+|hs_section_code	|hs_section_name	|year_category	|
+| ---------- | ---------- | ---------- |
+|1	|Live Animals; Animal Products	|Persistent Surplus	|
+|2	|Vegetable Products	|Mixed	|
+|3	|Animal, Vegetable Or Microbial Fats And Oils And Their Cleavage Products; Prepared Edible Fats; Animal Or Vegetable Waxes	|Persistent Surplus	|
+|4	|Prepared Foodstuffs; Beverages, Spirits And Vinegar; Tobacco And Manufactured Tobacco Substitutes; Products, Whether Or Not Containing Nicotine, Intended For Inhalation Without Combustion; Other Nicotine Containing Products Intended For The Intake Of Nicotine Into The Human Body	|Mixed	|
+|5	|Mineral Products	|Persistent Surplus	|
+|6	|Products Of The Chemical Or Allied Industries	|Mixed	|
+|7	|Plastics And Articles Thereof; Rubber And Articles Thereof	|Persistent Surplus	|
+|8	|Raw Hides And Skins, Leather, Furskins And Articles Thereof; Saddlery And Harness; Travel Goods, Handbags And Similar Containers; Articles Of Animal Gut (Other Than Silk-Worm Gut)	|Persistent Surplus	|
+|9	|Wood And Articles Of Wood; Wood Charcoal; Cork And Articles Of Cork; Manufactures Of Straw, Of Esparto Or Of Other Plaiting Materials; Basketware And Wickerwork	|Persistent Surplus	|
+|10	|Pulp Of Wood Or Of Other Fibrous Cellulosic Material; Recovered (Waste And Scrap) Paper Or Paperboard; Paper And Paperboard And Articles Thereof	|Persistent Surplus	|
+|11	|Textiles And Textile Articles	|Persistent Surplus	|
+|12	|Footwear, Headgear, Umbrellas, Sun Umbrellas, Walking-Sticks, Seat-Sticks, Whips, Riding-Crops And Parts Thereof; Prepared Feathers And Articles Made Therewith; Artificial Flowers; Articles Of Human Hair	|Persistent Surplus	|
+|13	|Articles Of Stone, Plaster, Cement, Asbestos, Mica Or Similar Materials; Ceramic Products; Glass And Glassware	|Persistent Surplus	|
+|14	|Natural Or Cultured Pearls, Precious Or Semi-Precious Stones, Precious Metals, Metals Clad With Precious Metal And Articles Thereof; Imitation Jewellery; Coin	|Persistent Surplus	|
+|15	|Base Metals And Articles Of Base Metal	|Mixed	|
+|16	|Machinery And Mechanical Appliances; Electrical Equipment; Parts Thereof; Sound Recorders And Reproducers, Television Image And Sound Recorders And Reproducers, And Parts And Accessories Of Such Articles	|Persistent Surplus	|
+|17	|Vehicles, Aircraft, Vessels And Associated Transport Equipment	|Mixed	|
+|18	|Optical, Photographic, Cinematographic, Measuring, Checking, Precision, Medical Or Surgical Instruments And Apparatus; Clocks And Watches; Musical Instruments; Parts And Accessories Thereof	|Persistent Surplus	|
+|19	|Arms And Ammunition; Parts And Accessories Thereof	|Persistent Deficit	|
+|20	|Miscellaneous Manufactured Articles	|Persistent Surplus	|
+|21	|Works Of Art, Collectors' Pieces And Antiques	|Persistent Surplus	|
+|22	|Other Products	|Persistent Surplus	|
+
 ### Insight
-a
+Indonesia’s sector-level trade balance over 2003–2024 indicates persistent structural surpluses in resource-based and labor-intensive industries, including mineral products, fats and oils, textiles, wood products, plastics, and paper. These sectors consistently generated export earnings across most years, reflecting Indonesia’s comparative advantages in natural resources and downstream processing.
+
+At the same time, several industrial and capital-intensive sectors — such as chemicals, base metals, and vehicles — display mixed trade positions, suggesting cyclical sensitivity and ongoing import dependence for strategic inputs. Notably, arms and ammunition remain structurally deficit, indicating sustained reliance on foreign supply in defense-related products.
 
 ## 8. Are there trade partners that dominate specific product sectors (HS Sections)?
 ### Query
