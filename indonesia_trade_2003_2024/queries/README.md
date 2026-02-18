@@ -1,4 +1,28 @@
 # Queries, Analysis, and Insights
+## Analytical Framework
+
+This project evaluates Indonesia’s trade structure using:
+
+- Trade concentration (HHI)
+- Trade balance persistence
+- Import dependency analysis
+- Sector vs product-level diversification
+- Partner-sector dominance
+
+## Query Index
+
+| No | Analysis Topic | SQL File | Result File |
+|----|---------------|----------|-------------|
+| 01 | Trade Partner Concentration (HHI) | [01_trade_partner_hhi_period.sql](sql_queries/01_trade_partner_hhi_period.sql) | [01_trade_partner_hhi_period.csv](csv_results/01_trade_partner_hhi_period.csv) |
+| 02 | Main vs Non-Main Partners | [02_main_vs_non_main_partners.sql](./sql_queries/02_main_vs_non_main_partners.sql) | [02_main_vs_non_main_partners.csv](./csv_results/02_main_vs_non_main_partners.csv) |
+| 03 | Region Share | [03_region_share.sql](./sql_queries/03_region_share.sql) | [03_region_share.csv](./csv_results/03_region_share.csv) |
+| 04 | HHI Sector | [04_sector_hhi.sql](./sql_queries/04_sector_hhi.sql) | [04_sector_hhi.csv](./csv_results/04_sector_hhi.csv) |
+| 05 | Sector vs Product Comparison | [05_sector_vs_hs2_comparison.sql](./sql_queries/05_sector_vs_hs2_comparison.sql) | [05_sector_vs_hs2_comparison.csv](./csv_results/05_sector_vs_hs2_comparison.csv) |
+| 06 | Import Dependency (Sector) | [06_import_dependency_sectors.sql](./sql_queries/06_import_dependency_sectors.sql) | [06_import_dependency_sectors.csv](./csv_results/06_import_dependency_sectors.csv) |
+| 06 | Import Dependency (Product) | [06_import_dependency_products.sql](./sql_queries/06_import_dependency_products.sql) | [06_import_dependency_products.csv](./csv_results/06_import_dependency_products.csv) |
+| 07 | Persistent Surplus | [07_persistent_surplus.sql](./sql_queries/07_persistent_surplus.sql) | [07_persistent_surplus.csv](./csv_results/07_persistent_surplus.csv) |
+| 08 | Partner Sector Dominance | [08_partner_sector_dominance.sql](./sql_queries/08_partner_sector_dominance.sql) | [08_partner_sector_dominance.csv](./csv_results/08_partner_sector_dominance.csv) |
+
 ## 1. Is Indonesia's trade over the time period concentrated among certain partners?
 ### Method
 Herfindahl–Hirschman Index (HHI) calculated annually using partner trade share, with classification when HHI < 0.15 then "Highly Diversified", when HHI > 0.15 and < 0.25 then "Moderate Concentration", and when HHI > 0.25 then "High Concentration"
@@ -117,3 +141,10 @@ See Table Result: [08_partner_sector_dominance.csv](./csv_results/08_partner_sec
 
 ### Insight
 Trade partner dominance at the HS Section level is limited. Only a small number of sectors show high concentration, such as Arms and Ammunition (Japan ~39%) and Works of Art (Singapore and the United States each above 25%). Most major trade sectors remain diversified across multiple partners, suggesting relatively low partner-level dependency at the aggregated sector level.
+
+## Overall Findings
+- Indonesia’s trade is structurally diversified by partner (HHI < 0.15).
+- Asia dominates trade flows across the full period.
+- Strong structural surpluses exist in textiles, vegetable oils, and manufacturing.
+- Import dependence persists in cereals and selected energy-related products.
+- Sector-level diversification is stronger than product-level diversification.
