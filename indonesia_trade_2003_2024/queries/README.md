@@ -37,7 +37,7 @@ SELECT
 		WHEN ROUND(SUM(partner_yearly_share.partner_yearly_share*partner_yearly_share.partner_yearly_share),5) < 0.15 THEN 'Highly Diversified'
 		WHEN ROUND(SUM(partner_yearly_share.partner_yearly_share*partner_yearly_share.partner_yearly_share),5) > 0.15 AND ROUND(SUM(partner_yearly_share.partner_yearly_share*partner_yearly_share.partner_yearly_share),5) < 0.25 THEN 'Moderate Concentration'
 		ELSE 'High Concentration'
-	END AS hhi_cateogry
+	END AS hhi_category
 FROM partner_yearly_share
 GROUP BY partner_yearly_share.year
 ORDER BY partner_yearly_share.year ASC
