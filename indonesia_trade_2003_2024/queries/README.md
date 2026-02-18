@@ -4,7 +4,7 @@ Herfindahl–Hirschman Index (HHI) calculated annually using partner trade share
 
 ### Result
 HHI remained below 0.15 throughout 2003-2024
-See SQL Query: /queries/1. Is Indonesia's trade over the time period concentrated among certain partners.sql
+See SQL: [01_trade_partner_hhi_period.sql](../queries/01_trade_partner_hhi_period.sql)
 See Table Result: 
 
 ### Insight
