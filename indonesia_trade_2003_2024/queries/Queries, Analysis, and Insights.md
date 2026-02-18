@@ -14,7 +14,7 @@ Indonesia’s trade partner concentration, measured using the Herfindahl–Hirsc
 
 ## 2. Which of Indonesia's trade partners are considered main partners and non-main partners over the time period?
 ### Method
-The threshold for a country to be acknowledged as a main partners is if their trade share equal to or more than (>=) 0.025 or around 3% (rounded up). The reason as to why the threshold is too low is because the highly diversified Indonesia trade share partners according to the data.  
+The threshold for a country to be acknowledged as a main partners is if their trade share equal to or more than (>=) 0.025 or around 3% (rounded up). The reason as to why the threshold is too low is because the highly diversified Indonesia trade share partners.  
 
 ### Result
 Only a small group of partners across the period acknowledged as main trade partners
