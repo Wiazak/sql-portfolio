@@ -1,6 +1,6 @@
 ## 1. Is Indonesia's trade over the time period concentrated among certain partners?
 ### Method
-Herfindahl–Hirschman Index (HHI) calculated annually using partner trade share
+Herfindahl–Hirschman Index (HHI) calculated annually using partner trade share, with classification when HHI < 0.15 then "Highly Diversified", when HHI > 0.15 and < 0.25 then "Moderate Concentration", and when HHI > 0.25 then "High Concentration"
 
 ### Result
 HHI remained below 0.15 throughout 2003-2024 
@@ -41,46 +41,13 @@ See Table Result: [03_region_share.csv](../queries/03_region_share.csv)
 Indonesia’s trade is structurally dominated by Asia throughout 2003–2024. While Asia’s share declines significantly after 2014, falling from above 65% to around 47%, it remains the largest trading region. The post-2014 period shows increasing regional diversification, with Europe’s share doubling and Africa’s share rising steadily. However, trade remains concentrated in Asia and Europe combined, which account for over 70% of total trade in recent years.
 
 ## 4. Is Indonesia's trade concentrated across product sectors (HS Sections)?
-### Query
-``` SQL
-WITH total_trade AS (
-	SELECT
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS total_trade
-	FROM indonesia_trade_2003_2024.trade
-),
-	section_total AS (
-	SELECT
-		indonesia_trade_2003_2024.hs2022.hs_section_code,
-		indonesia_trade_2003_2024.hs2022.hs_section_name,
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS section_total
-	FROM indonesia_trade_2003_2024.trade
-	LEFT JOIN indonesia_trade_2003_2024.hs2022 ON indonesia_trade_2003_2024.trade.commodity_code = indonesia_trade_2003_2024.hs2022.hs2_code
-	GROUP BY 
-		indonesia_trade_2003_2024.hs2022.hs_section_code,
-		indonesia_trade_2003_2024.hs2022.hs_section_name
-),
-	section_share AS (
-	SELECT 
-		section_total.hs_section_code,
-		section_total.hs_section_name,
-		(section_total.section_total/total_trade.total_trade) AS section_share
-	FROM section_total
-	CROSS JOIN total_trade
-)
-SELECT
-	SUM(section_share.section_share*section_share.section_share) AS hhi_section,
-	CASE
-		WHEN SUM(section_share.section_share*section_share.section_share) < 0.15 THEN 'Highly Diversified'
-		WHEN SUM(section_share.section_share*section_share.section_share) > 0.15 AND SUM(section_share.section_share*section_share.section_share) < 0.25 THEN 'Moderate Concentration'
-		ELSE 'High Concentration'
-	END AS hhi_category
-FROM section_share
-;
-```
+### Method
+HHI calculated across the entire product sectors (HS Sections), with classification when HHI < 0.15 then "Highly Diversified", when HHI > 0.15 and < 0.25 then "Moderate Concentration", and when HHI > 0.25 then "High Concentration"
+
 ### Result
-| hhi_section | hhi_category |
-| ---------- | ---------- |
-|0.0717135482182448362135244180019394571985| Highly Diversified |
+With the HHI value of 0.072 (rounded up) for all product sectors, this shows that Indonesia's trade is not concentrated to a specific product sector/highly diversified
+
+
 ### Insight
 Indonesia’s trade across HS Sections over the 2003–2024 period exhibits a low concentration level (HHI = 0.072), indicating that trade value is relatively distributed across multiple product sectors rather than dominated by a small number of sections.
 
