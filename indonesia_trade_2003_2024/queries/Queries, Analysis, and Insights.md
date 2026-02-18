@@ -47,123 +47,23 @@ HHI calculated across the entire product sectors (HS Sections), with classificat
 ### Result
 With the HHI value of 0.072 (rounded up) for all product sectors, this shows that Indonesia's trade is not concentrated to a specific product sector/highly diversified
 
+See SQL Query: [04_sector_hhi.sql](../queries/04_sector_hhi.sql)
+
+See Table Result: [04_sector_hhi.csv](../queries/04_sector_hhi.csv)
 
 ### Insight
 Indonesia’s trade across HS Sections over the 2003–2024 period exhibits a low concentration level (HHI = 0.072), indicating that trade value is relatively distributed across multiple product sectors rather than dominated by a small number of sections.
 
 ## 5. Is Indonesia's trade more concentrated at the product sector level (HS Sections) or at the product level (HS2 Codes)?
-### Query
-``` SQL
-WITH yearly_trade AS (
-	SELECT 
-		indonesia_trade_2003_2024.trade.year,
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS yearly_trade
-	FROM indonesia_trade_2003_2024.trade
-	GROUP BY indonesia_trade_2003_2024.trade.year
-),
-	hs2_yearly_trade AS (
-	SELECT
-		indonesia_trade_2003_2024.trade.year,
-		indonesia_trade_2003_2024.hs2022.hs2_code,
-		indonesia_trade_2003_2024.hs2022.hs2_commodity_name,
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS hs2_yearly_trade
-	FROM indonesia_trade_2003_2024.trade
-	LEFT JOIN indonesia_trade_2003_2024.hs2022 ON indonesia_trade_2003_2024.trade.commodity_code = indonesia_trade_2003_2024.hs2022.hs2_code
-	GROUP BY
-		indonesia_trade_2003_2024.trade.year,
-		indonesia_trade_2003_2024.hs2022.hs2_code,
-		indonesia_trade_2003_2024.hs2022.hs2_commodity_name
-),
-	section_yearly_trade AS (
-	SELECT
-		indonesia_trade_2003_2024.trade.year,
-		indonesia_trade_2003_2024.hs2022.hs_section_code,
-		indonesia_trade_2003_2024.hs2022.hs_section_name,
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS section_yearly_trade
-	FROM indonesia_trade_2003_2024.trade
-	LEFT JOIN indonesia_trade_2003_2024.hs2022 ON indonesia_trade_2003_2024.trade.commodity_code = indonesia_trade_2003_2024.hs2022.hs2_code
-	GROUP BY
-		indonesia_trade_2003_2024.trade.year,
-		indonesia_trade_2003_2024.hs2022.hs_section_code,
-		indonesia_trade_2003_2024.hs2022.hs_section_name
-),
-	hs2_yearly_share AS(
-	SELECT
-		hs2_yearly_trade.year,
-		hs2_yearly_trade.hs2_code,
-		hs2_yearly_trade.hs2_commodity_name,
-		(hs2_yearly_trade.hs2_yearly_trade/yearly_trade.yearly_trade) AS hs2_yearly_share
-	FROM hs2_yearly_trade
-	LEFT JOIN yearly_trade ON hs2_yearly_trade.year = yearly_trade.year
-),
-	section_yearly_share AS(
-	SELECT
-		section_yearly_trade.year,
-		section_yearly_trade.hs_section_code,
-		section_yearly_trade.hs_section_name,
-		(section_yearly_trade.section_yearly_trade/yearly_trade.yearly_trade) AS section_yearly_share
-	FROM section_yearly_trade
-	LEFT JOIN yearly_trade ON section_yearly_trade.year = yearly_trade.year
-),
-	hs2_yearly_hhi AS (
-	SELECT 
-		hs2_yearly_share.year,
-		SUM(hs2_yearly_share.hs2_yearly_share*hs2_yearly_share.hs2_yearly_share) AS hs2_yearly_hhi,
-		CASE
-			WHEN SUM(hs2_yearly_share.hs2_yearly_share*hs2_yearly_share.hs2_yearly_share) < 0.15 THEN 'Highly Diversified'
-			WHEN SUM(hs2_yearly_share.hs2_yearly_share*hs2_yearly_share.hs2_yearly_share) > 0.15 AND SUM(hs2_yearly_share.hs2_yearly_share*hs2_yearly_share.hs2_yearly_share) < 0.25 THEN 'Moderate Concentration'
-			ELSE 'High Concentration'
-		END AS hs2_hhi_category
-	FROM hs2_yearly_share
-	GROUP BY hs2_yearly_share.year
-),
-	section_yearly_hhi AS (
-	SELECT
-		section_yearly_share.year,
-		SUM(section_yearly_share.section_yearly_share*section_yearly_share.section_yearly_share) AS section_yearly_hhi,
-		CASE
-			WHEN SUM(section_yearly_share.section_yearly_share*section_yearly_share.section_yearly_share) < 0.15 THEN 'Highly Diversified'
-			WHEN SUM(section_yearly_share.section_yearly_share*section_yearly_share.section_yearly_share) > 0.15 AND SUM(section_yearly_share.section_yearly_share*section_yearly_share.section_yearly_share) < 0.25 THEN 'Moderate Concentration'
-			ELSE 'High Concentration'
-		END AS section_hhi_category
-	FROM section_yearly_share
-	GROUP BY section_yearly_share.year
-)
-SELECT
-	section_yearly_hhi.year,
-	section_yearly_hhi.section_yearly_hhi,
-	section_yearly_hhi.section_hhi_category,
-	hs2_yearly_hhi.hs2_yearly_hhi,
-	hs2_yearly_hhi.hs2_hhi_category
-FROM section_yearly_hhi
-LEFT JOIN hs2_yearly_hhi ON section_yearly_hhi.year = hs2_yearly_hhi.year
-;
-```
+### Method
+a
+
 ### Result
-|year	|section_yearly_hhi	|section_hhi_category	|hs2_yearly_hhi	|hs2_hhi_category|
-| ---------- | ---------- | ---------- | ---------- | ---------- |
-|2003	|0,129800371180301	|Highly Diversified	|0.085930810540793264307406876876195350441605266893	|Highly Diversified|
-|2004	|0,134113407140662	|Highly Diversified	|0.090957828661398200896794542372437471538320075616	|Highly Diversified|
-|2005	|0,154749106815655	|Moderate Concentration	|0.107444932186398123561706017564064865076759051414	|Highly Diversified|
-|2006	|0,151864459079822	|Moderate Concentration	|0.103333023817322894695276311412969467413678643839	|Highly Diversified|
-|2007	|0,11698014362388	|Highly Diversified	|0.064973675227946542927082661902753084254513299633	|Highly Diversified|
-|2008	|0,141876155292075	|Highly Diversified	|0.096821636332810976673926873575933418053591927784	|Highly Diversified|
-|2009	|0,135139368810897	|Highly Diversified	|0.084664279091441977006011750294249629822625877498	|Highly Diversified|
-|2010	|0,139210931716353	|Highly Diversified	|0.090388199366552536504688149343972316391665994501	|Highly Diversified|
-|2011	|0,149241856932104	|Highly Diversified	|0.106533530417606364585815226950530746054178706173	|Highly Diversified|
-|2012	|0,142966159691667	|Highly Diversified	|0.102367023458552304328788621505733142858226803637	|Highly Diversified|
-|2013	|0,14518744783396	|Highly Diversified	|0.102161298531768835087116649931406589115082873630	|Highly Diversified|
-|2014	|0,133157252808267	|Highly Diversified	|0.096758897146258707775155237963576328026148870222	|Highly Diversified|
-|2015	|0,0698132546537653	|Highly Diversified	|0.020982462639101932128118960768590037993176105616	|Highly Diversified|
-|2016	|0,077645592855429	|Highly Diversified	|0.019273317467598742953274039976346766632189216942	|Highly Diversified|
-|2017	|0,0735813144659806	|Highly Diversified	|0.019520717778535656222018746609042386680076430143	|Highly Diversified|
-|2018	|0,0739905599449426	|Highly Diversified	|0.019350249022635351742035521943942346998456998339	|Highly Diversified|
-|2019	|0,0731577494698213	|Highly Diversified	|0.019073198917786518991179526089090093209164929050	|Highly Diversified|
-|2020	|0,0732745851354579	|Highly Diversified	|0.018735125915560019620966489638665175135324740818	|Highly Diversified|
-|2021	|0,0731750004213432	|Highly Diversified	|0.019668053176881043399656171338934109105926278740	|Highly Diversified|
-|2022	|0,0713028910862331	|Highly Diversified	|0.018499182081681660426598969369229092711873281814	|Highly Diversified|
-|2023	|0,0714892140062368	|Highly Diversified	|0.019757453450908104381812235765050297170307049901	|Highly Diversified|
-|2024	|0,0718577346429243	|Highly Diversified	|0.018768955236569291377642866300415107759055803161	|Highly Diversified|
+a
+
+See SQL Query: [04_sector_hhi.sql](../queries/04_sector_hhi.sql)
+
+See Table Result: [04_sector_hhi.csv](../queries/04_sector_hhi.csv)
 
 ### Insight
 Across the 2003–2024 period, Indonesia’s trade concentration is consistently higher at the HS Section level than at the HS2 product level. This indicates that while trade may rely relatively more on certain broad sectors, diversification occurs within those sectors across multiple detailed product categories.
