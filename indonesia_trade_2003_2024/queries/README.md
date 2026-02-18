@@ -6,9 +6,9 @@ Herfindahl–Hirschman Index (HHI) calculated annually using partner trade share
 ### Result
 HHI remained below 0.15 throughout 2003-2024 
 
-See SQL Query: [01_trade_partner_hhi_period.sql](./csv_results/queries/01_trade_partner_hhi_period.sql)
+See SQL Query: [01_trade_partner_hhi_period.sql](./csv_results/01_trade_partner_hhi_period.sql)
 
-See Table Result: [01_trade_partner_hhi_period.csv](./sql_queries/queries/01_trade_partner_hhi_period.csv)
+See Table Result: [01_trade_partner_hhi_period.csv](./sql_queries/01_trade_partner_hhi_period.csv)
 
 ### Insight
 Indonesia’s trade partner concentration, measured using the Herfindahl–Hirschman Index (HHI), remains consistently below 0.15 throughout 2003–2024, indicating a highly diversified partner structure. Notably, concentration declines significantly after 2015, suggesting an expansion or redistribution of trade across a broader set of partner countries.
