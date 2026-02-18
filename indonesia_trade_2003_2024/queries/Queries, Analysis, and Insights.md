@@ -56,14 +56,14 @@ Indonesia’s trade across HS Sections over the 2003–2024 period exhibits a lo
 
 ## 5. Is Indonesia's trade more concentrated at the product sector level (HS Sections) or at the product level (HS2 Codes)?
 ### Method
-a
+HHI calculated yearly using product sector level and product level trade share, with classification when HHI < 0.15 then "Highly Diversified", when HHI > 0.15 and < 0.25 then "Moderate Concentration", and when HHI > 0.25 then "High Concentration"
 
 ### Result
-a
+Across the entire period, Indonesia's trade is highly diversified at the product sector level and the product level with exception that in 2005 and 2006, the product level is more diversified than the product sector level.
 
-See SQL Query: [04_sector_hhi.sql](../queries/04_sector_hhi.sql)
+See SQL Query: [05_sector_vs_hs2_comparison.sql](../queries/05_sector_vs_hs2_comparison.sql)
 
-See Table Result: [04_sector_hhi.csv](../queries/04_sector_hhi.csv)
+See Table Result: [05_sector_vs_hs2_comparison.csv](../queries/05_sector_vs_hs2_comparison.csv)
 
 ### Insight
 Across the 2003–2024 period, Indonesia’s trade concentration is consistently higher at the HS Section level than at the HS2 product level. This indicates that while trade may rely relatively more on certain broad sectors, diversification occurs within those sectors across multiple detailed product categories.
