@@ -104,57 +104,15 @@ Indonesia’s sector-level trade balance over 2003–2024 indicates persistent s
 At the same time, several industrial and capital-intensive sectors — such as chemicals, base metals, and vehicles — display mixed trade positions, suggesting cyclical sensitivity and ongoing import dependence for strategic inputs. Notably, arms and ammunition remain structurally deficit, indicating sustained reliance on foreign supply in defense-related products.
 
 ## 8. Are there trade partners that dominate specific product sectors (HS Sections)?
-### Query
-``` SQL
-WITH section_value AS (
-	SELECT 
-		indonesia_trade_2003_2024.hs2022.hs_section_code,
-		indonesia_trade_2003_2024.hs2022.hs_section_name,
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS section_value
-	FROM indonesia_trade_2003_2024.trade
-	LEFT JOIN indonesia_trade_2003_2024.hs2022 ON indonesia_trade_2003_2024.trade.commodity_code = indonesia_trade_2003_2024.hs2022.hs2_code
-	GROUP BY
-		indonesia_trade_2003_2024.hs2022.hs_section_code,
-		indonesia_trade_2003_2024.hs2022.hs_section_name
-),
-	country_section_value AS (
-	SELECT
-		COALESCE(indonesia_trade_2003_2024.unsd_methodology.country_name, indonesia_trade_2003_2024.helper.country_unsd, indonesia_trade_2003_2024.trade.partner_name) AS partner_name,
-		indonesia_trade_2003_2024.hs2022.hs_section_code,
-		indonesia_trade_2003_2024.hs2022.hs_section_name,
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS country_section_value
-	FROM indonesia_trade_2003_2024.trade
-	LEFT JOIN indonesia_trade_2003_2024.helper ON indonesia_trade_2003_2024.trade.partner_name = indonesia_trade_2003_2024.helper.country_asean
-	LEFT JOIN indonesia_trade_2003_2024.unsd_methodology ON COALESCE (indonesia_trade_2003_2024.helper.country_unsd, indonesia_trade_2003_2024.trade.partner_name) = indonesia_trade_2003_2024.unsd_methodology.country_name
-	LEFT JOIN indonesia_trade_2003_2024.hs2022 ON indonesia_trade_2003_2024.trade.commodity_code = indonesia_trade_2003_2024.hs2022.hs2_code
-	GROUP BY
-		COALESCE(indonesia_trade_2003_2024.unsd_methodology.country_name, indonesia_trade_2003_2024.helper.country_unsd, indonesia_trade_2003_2024.trade.partner_name),
-		indonesia_trade_2003_2024.hs2022.hs_section_code,
-		indonesia_trade_2003_2024.hs2022.hs_section_name
-),
-	country_section_share AS (
-	SELECT
-		country_section_value.partner_name,
-		country_section_value.hs_section_code,
-		country_section_value.hs_section_name,
-		country_section_value.country_section_value,
-		(country_section_value.country_section_value/section_value.section_value) AS country_section_share
-	FROM country_section_value
-	LEFT JOIN section_value ON country_section_value.hs_section_code = section_value.hs_section_code
-)
-SELECT
-*
-FROM country_section_share
-WHERE country_section_share.country_section_share >= 0.20
-ORDER BY country_section_share.country_section_share DESC
-;
-```
+### Method
+The dominant partner countries are calculated by the trade share of the countries to all of the product sectors. The threshold whether a particular country is considered that they dominate specific product sectors is when their trade share is >= 0.20 (20%).
+
 ### Result
-|partner_name	|hs_section_code	|hs_section_name	|country_section_value	|country_section_share	|
-| ---------- | ---------- | ---------- | ---------- | ---------- |
-|Japan	|19	|Arms And Ammunition; Parts And Accessories Thereof	|9350143679	|0.385796928053828	|
-|Singapore	|21	|Works Of Art, Collectors' Pieces And Antiques	|14497754415	|0.272172516852961	|
-|United States of America	|21	|Works Of Art, Collectors' Pieces And Antiques	|13399042903	|0.251545937801038	|
+Only three countries that has trade share around 20% for two product sectors, which are arms and ammunitions and work of arts.
+
+See SQL Query: [08_partner_sector_dominance.sql](../queries/08_partner_sector_dominance.sql)
+
+See Table Result: [08_partner_sector_dominance.csv](../queries/08_partner_sector_dominance.csv)
 
 ### Insight
 Trade partner dominance at the HS Section level is limited. Only a small number of sectors show high concentration, such as Arms and Ammunition (Japan ~39%) and Works of Art (Singapore and the United States each above 25%). Most major trade sectors remain diversified across multiple partners, suggesting relatively low partner-level dependency at the aggregated sector level.
