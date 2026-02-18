@@ -20,9 +20,9 @@ The threshold for a country to be acknowledged as a main partners is if their tr
 ### Result
 Only a small group of partners across the period acknowledged as main trade partners
 
-See SQL Query: [02_main_vs_non_main_partners.sql](../queries/02_main_vs_non_main_partners.sql)
+See SQL Query: [02_main_vs_non_main_partners.sql](./sql_queries/02_main_vs_non_main_partners.sql)
 
-See Table Result: [02_main_vs_non_main_partners.csv](../queries/02_main_vs_non_main_partners.csv)
+See Table Result: [02_main_vs_non_main_partners.csv](./csv_results/02_main_vs_non_main_partners.csv)
 
 ### Insight
 Across the observed period, Indonesia’s trade is consistently concentrated among a relatively small group of partners. A limited number of countries account for more than 2.5% of total annual trade, indicating that Indonesia’s external trade relationships are structurally partner-dependent rather than evenly distributed. A 2.5% threshold was chosen to identify structurally significant trade partners while excluding minor trading relationships that contribute marginally to total trade value.
@@ -34,9 +34,9 @@ Calculated the yearly region trade share based on the total trade yearly
 ### Result
 Across the period, the main trade partners are countries from the region of Asia
 
-See SQL Query: [03_region_share.sql](../queries/03_region_share.sql)
+See SQL Query: [03_region_share.sql](./sql_queries/03_region_share.sql)
 
-See Table Result: [03_region_share.csv](../queries/03_region_share.csv)
+See Table Result: [03_region_share.csv](./csv_results/03_region_share.csv)
 
 ### Insight
 Indonesia’s trade is structurally dominated by Asia throughout 2003–2024. While Asia’s share declines significantly after 2014, falling from above 65% to around 47%, it remains the largest trading region. The post-2014 period shows increasing regional diversification, with Europe’s share doubling and Africa’s share rising steadily. However, trade remains concentrated in Asia and Europe combined, which account for over 70% of total trade in recent years.
@@ -48,9 +48,9 @@ HHI calculated across the entire product sectors (HS Sections), with classificat
 ### Result
 With the HHI value of 0.072 (rounded up) for all product sectors, this shows that Indonesia's trade is not concentrated to a specific product sector/highly diversified
 
-See SQL Query: [04_sector_hhi.sql](../queries/04_sector_hhi.sql)
+See SQL Query: [04_sector_hhi.sql](./sql_queries/04_sector_hhi.sql)
 
-See Table Result: [04_sector_hhi.csv](../queries/04_sector_hhi.csv)
+See Table Result: [04_sector_hhi.csv](./csv_results/04_sector_hhi.csv)
 
 ### Insight
 Indonesia’s trade across HS Sections over the 2003–2024 period exhibits a low concentration level (HHI = 0.072), indicating that trade value is relatively distributed across multiple product sectors rather than dominated by a small number of sections.
@@ -62,9 +62,9 @@ HHI calculated yearly using product sector level and product level trade share, 
 ### Result
 Across the entire period, Indonesia's trade is highly diversified at the product sector level and the product level with exception that in 2005 and 2006, the product level is more diversified than the product sector level.
 
-See SQL Query: [05_sector_vs_hs2_comparison.sql](../queries/05_sector_vs_hs2_comparison.sql)
+See SQL Query: [05_sector_vs_hs2_comparison.sql](./sql_queries/05_sector_vs_hs2_comparison.sql)
 
-See Table Result: [05_sector_vs_hs2_comparison.csv](../queries/05_sector_vs_hs2_comparison.csv)
+See Table Result: [05_sector_vs_hs2_comparison.csv](./csv_results/05_sector_vs_hs2_comparison.csv)
 
 ### Insight
 Across the 2003–2024 period, Indonesia’s trade concentration is consistently higher at the HS Section level than at the HS2 product level. This indicates that while trade may rely relatively more on certain broad sectors, diversification occurs within those sectors across multiple detailed product categories.
@@ -76,13 +76,13 @@ Calculated the trade balance at the product sectors level and the products level
 ### Result
 At the product level, Indonesia has import dependence on Cereals product. Meanwhile, Indonesia has no import dependence at the product sectors level.
 
-See SQL Query (Sectors): [06_import_dependency_sectors.sql](../queries/06_import_dependency_sectors.sql)
+See SQL Query (Sectors): [06_import_dependency_sectors.sql](./sql_queries/06_import_dependency_sectors.sql)
 
-See Table Result (Sectors): [06_import_dependency_sectors.csv](../queries/06_import_dependency_sectors.csv)
+See Table Result (Sectors): [06_import_dependency_sectors.csv](./csv_results/06_import_dependency_sectors.csv)
 
-See SQL Query (Products): [06_import_dependency_products.sql](../queries/06_import_dependency_products.sql)
+See SQL Query (Products): [06_import_dependency_products.sql](./sql_queries/06_import_dependency_products.sql)
 
-See Table Result (Products): [06_import_dependency_products.csv](../queries/06_import_dependency_products.csv)
+See Table Result (Products): [06_import_dependency_products.csv](./csv_results/06_import_dependency_products.csv)
 
 ### Insight
 Indonesia’s trade structure over 2003–2024 shows strong cumulative surpluses in textiles, chemicals, processed foods, and selected manufacturing sectors.
@@ -95,9 +95,9 @@ The persistent trade surplus or deficit are calculated from whether product sect
 ### Result
 Indonesia trade balance at the product sector level shows persistent surplus for 16 product sectors, deficit for 1 product sector, and mixed for 5 product sectors. 
 
-See SQL Query: [07_persistent_surplus.sql](../queries/07_persistent_surplus.sql)
+See SQL Query: [07_persistent_surplus.sql](./sql_queries/07_persistent_surplus.sql)
 
-See Table Result: [07_persistent_surplus.csv](../queries/07_persistent_surplus.csv)
+See Table Result: [07_persistent_surplus.csv](./csv_results/07_persistent_surplus.csv)
 
 ### Insight
 Indonesia’s sector-level trade balance over 2003–2024 indicates persistent structural surpluses in resource-based and labor-intensive industries, including mineral products, fats and oils, textiles, wood products, plastics, and paper. These sectors consistently generated export earnings across most years, reflecting Indonesia’s comparative advantages in natural resources and downstream processing.
@@ -111,9 +111,9 @@ The dominant partner countries are calculated by the trade share of the countrie
 ### Result
 Only three countries that has trade share around 20% for two product sectors, which are arms and ammunitions and work of arts.
 
-See SQL Query: [08_partner_sector_dominance.sql](../queries/08_partner_sector_dominance.sql)
+See SQL Query: [08_partner_sector_dominance.sql](./sql_queries/08_partner_sector_dominance.sql)
 
-See Table Result: [08_partner_sector_dominance.csv](../queries/08_partner_sector_dominance.csv)
+See Table Result: [08_partner_sector_dominance.csv](./csv_results/08_partner_sector_dominance.csv)
 
 ### Insight
 Trade partner dominance at the HS Section level is limited. Only a small number of sectors show high concentration, such as Arms and Ammunition (Japan ~39%) and Works of Art (Singapore and the United States each above 25%). Most major trade sectors remain diversified across multiple partners, suggesting relatively low partner-level dependency at the aggregated sector level.
