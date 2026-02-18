@@ -1,78 +1,14 @@
 ## 1. Is Indonesia's trade over the time period concentrated among certain partners?
-### Query
-```SQL
-WITH yearly_trade AS (
-	SELECT 
-		indonesia_trade_2003_2024.trade.year,
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS yearly_trade
-	FROM indonesia_trade_2003_2024.trade
-	GROUP BY
-		indonesia_trade_2003_2024.trade.year
-),
-	partner_yearly_trade AS (
-	SELECT
-		indonesia_trade_2003_2024.trade.year,
-		COALESCE (indonesia_trade_2003_2024.unsd_methodology.country_name, indonesia_trade_2003_2024.helper.country_unsd, indonesia_trade_2003_2024.trade.partner_name) AS partner_name,
-		SUM(indonesia_trade_2003_2024.trade.trade_value_usd) AS partner_yearly_trade
-	FROM indonesia_trade_2003_2024.trade
-	LEFT JOIN indonesia_trade_2003_2024.helper ON indonesia_trade_2003_2024.trade.partner_name = indonesia_trade_2003_2024.helper.country_asean
-	LEFT JOIN indonesia_trade_2003_2024.unsd_methodology ON COALESCE (indonesia_trade_2003_2024.helper.country_unsd, indonesia_trade_2003_2024.trade.partner_name) = indonesia_trade_2003_2024.unsd_methodology.country_name
-	GROUP BY 
-		indonesia_trade_2003_2024.trade.year,
-		COALESCE (indonesia_trade_2003_2024.unsd_methodology.country_name, indonesia_trade_2003_2024.helper.country_unsd, indonesia_trade_2003_2024.trade.partner_name)
-),
-	partner_yearly_share AS (
-	SELECT
-		partner_yearly_trade.year,
-		partner_yearly_trade.partner_name,
-		(partner_yearly_trade.partner_yearly_trade/yearly_trade.yearly_trade) AS partner_yearly_share
-	FROM partner_yearly_trade
-	LEFT JOIN yearly_trade ON partner_yearly_trade.year = yearly_trade.year
-)
-
-SELECT 
-	partner_yearly_share.year,
-	ROUND(SUM(partner_yearly_share.partner_yearly_share*partner_yearly_share.partner_yearly_share),5) AS hhi_yearly,
-	CASE
-		WHEN ROUND(SUM(partner_yearly_share.partner_yearly_share*partner_yearly_share.partner_yearly_share),5) < 0.15 THEN 'Highly Diversified'
-		WHEN ROUND(SUM(partner_yearly_share.partner_yearly_share*partner_yearly_share.partner_yearly_share),5) > 0.15 AND ROUND(SUM(partner_yearly_share.partner_yearly_share*partner_yearly_share.partner_yearly_share),5) < 0.25 THEN 'Moderate Concentration'
-		ELSE 'High Concentration'
-	END AS hhi_category
-FROM partner_yearly_share
-GROUP BY partner_yearly_share.year
-ORDER BY partner_yearly_share.year ASC
-;
-```
+### Method
+Herfindahl–Hirschman Index (HHI) calculated annually using partner trade share
 
 ### Result
-| year | hhi_yearly | hhi_cateogry |
-| ---------- | ---------- | ---------- |
-|2003	|0.07709	|Highly Diversified|
-|2004	|0.07674	|Highly Diversified|
-|2005	|0.07698	|Highly Diversified|
-|2006	|0.07329	|Highly Diversified|
-|2007	|0.06505	|Highly Diversified|
-|2008	|0.07327	|Highly Diversified|
-|2009	|0.07186	|Highly Diversified|
-|2010	|0.07493	|Highly Diversified|
-|2011	|0.07188	|Highly Diversified|
-|2012	|0.07159	|Highly Diversified|
-|2013	|0.06998	|Highly Diversified|
-|2014	|0.06639	|Highly Diversified|
-|2015	|0.02357	|Highly Diversified|
-|2016	|0.01989	|Highly Diversified|
-|2017	|0.01954	|Highly Diversified|
-|2018	|0.01959	|Highly Diversified|
-|2019	|0.01915	|Highly Diversified|
-|2020	|0.02035	|Highly Diversified|
-|2021	|0.01855	|Highly Diversified|
-|2022	|0.01866	|Highly Diversified|
-|2023	|0.01803	|Highly Diversified|
-|2024	|0.01845	|Highly Diversified|
+HHI remained below 0.15 throughout 2003-2024
+See SQL Query:
+See Table Result: 
 
 ### Insight
-Indonesia’s trade partner concentration, measured using the Herfindahl–Hirschman Index (HHI), remains consistently below 0.15 throughout 2003–2024, indicating a highly diversified partner structure.
-Notably, concentration declines significantly after 2015, suggesting an expansion or redistribution of trade across a broader set of partner countries.
+Indonesia’s trade partner concentration, measured using the Herfindahl–Hirschman Index (HHI), remains consistently below 0.15 throughout 2003–2024, indicating a highly diversified partner structure. Notably, concentration declines significantly after 2015, suggesting an expansion or redistribution of trade across a broader set of partner countries.
 
 ## 2. Which of Indonesia's trade partners are considered main partners and non-main partners over the time period?
 ### Query
