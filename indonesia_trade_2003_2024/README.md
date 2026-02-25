@@ -1,5 +1,5 @@
 # Indonesia Trade Analysis 2003-2024
-Comprehensive SQL-based analysis of Indonesia’s international trade structure from 2003 to 2024, focusing on partner concentration, sectoral performance, trade balance persistence, and import dependency.
+SQL-based analysis of Indonesia’s international trade structure from 2003 to 2024, focusing on partner concentration, sectoral performance, trade balance persistence, and import dependency.
 
 ## Project Overview
 This project analyzes Indonesia’s export and import patterns using PostgreSQL.
@@ -24,9 +24,6 @@ The analysis applies structured SQL queries, modular CTE design, and concentrati
 - ASEAN Trade statistics from https://data.aseanstats.org/trade-annually
 - World Customs Organization (WCO)'s Harmonized System 2022 from https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition/hs-nomenclature-2022-edition.aspx
 - UN Statistics Division for Country name, region, and sub-region from https://unstats.un.org/unsd/methodology/m49/overview/ 
-
-## Database
-- PostgreSQL
 
 ## Folder Structure
 - `schema/` – table definitions and ERD
